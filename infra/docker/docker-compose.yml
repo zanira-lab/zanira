@@ -1,0 +1,161 @@
+services:
+  # ----------------------------
+  # IAM DB
+  # ----------------------------
+  pg_iam:
+    image: postgres:16
+    container_name: zanira_pg_iam
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: iam
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Paterne1
+    ports:
+      - "5434:5432"
+    volumes:
+      - zanira_pg_iam_data:/var/lib/postgresql/data
+      - ../sql/10_iam:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d iam"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ----------------------------
+  # COMMERCE DB
+  # ----------------------------
+  pg_commerce:
+    image: postgres:16
+    container_name: zanira_pg_commerce
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: commerce
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Paterne2
+    ports:
+      - "5435:5432"
+    volumes:
+      - zanira_pg_commerce_data:/var/lib/postgresql/data
+      - ../sql/20_commerce:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d commerce"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ----------------------------
+  # LEDGER DB
+  # ----------------------------
+  pg_ledger:
+    image: postgres:16
+    container_name: zanira_pg_ledger
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ledger
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Paterne3
+    ports:
+      - "5436:5432"
+    volumes:
+      - zanira_pg_ledger_data:/var/lib/postgresql/data
+      - ../sql/30_ledger:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ledger"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ----------------------------
+  # VENDOR OPS DB
+  # ----------------------------
+  pg_vendorops:
+    image: postgres:16
+    container_name: zanira_pg_vendorops
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vendorops
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Paterne4
+    ports:
+      - "5437:5432"
+    volumes:
+      - zanira_pg_vendorops_data:/var/lib/postgresql/data
+      - ../sql/40_vendorops:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d vendorops"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ----------------------------
+  # BNPL DB (NEW)
+  # ----------------------------
+  pg_bnpl:
+    image: postgres:16
+    container_name: zanira_pg_bnpl
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bnpl
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Paterne5
+    ports:
+      - "5438:5432"
+    volumes:
+      - zanira_pg_bnpl_data:/var/lib/postgresql/data
+      - ../sql/50_bnpl:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bnpl"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ----------------------------
+  # Wallet (NEW)
+  # ----------------------------
+
+
+zanira_pg_wallet:
+  image: postgres:16
+  container_name: zanira_pg_wallet
+  restart: unless-stopped
+  environment:
+    POSTGRES_DB: wallet_db
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: Paterne6
+  ports:
+    - "5439:5432"
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d wallet_db"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+  volumes:
+    - zanira_pg_wallet_data:/var/lib/postgresql/data
+
+
+  # ----------------------------
+  # REDIS
+  # ----------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: zanira_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports:
+      - "6381:6379"
+    volumes:
+      - zanira_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  zanira_pg_iam_data:
+  zanira_pg_commerce_data:
+  zanira_pg_ledger_data:
+  zanira_pg_vendorops_data:
+  zanira_pg_bnpl_data:
+   zanira_pg_wallet_data:
+  zanira_redis_data:

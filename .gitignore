@@ -1,0 +1,109 @@
+﻿# =========================
+# Zanira monorepo .gitignore
+# =========================
+
+
+# apps/api local-only
+apps/api/node_modules/
+apps/api/dist/
+apps/api/.env
+apps/api/.env.*
+apps/api/cookies.txt
+apps/api/nest.routes.log
+apps/api/nest.mapped.routes.txt
+apps/api/set-admin-pass.sql
+apps/api/verify-login.js
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+.pnp.*
+.pnpjs
+
+# Builds / outputs
+dist/
+build/
+out/
+coverage/
+tmp/
+temp/
+.cache/
+.eslintcache
+
+# Next.js
+.next/
+.vercel/
+
+# Nest / TS
+*.tsbuildinfo
+
+# Logs
+*.log
+logs/
+routes.log
+nest.routes.log
+wallet-routes.log
+api-routes-*.txt
+
+# Runtime files / cookies / scans / local artifacts
+*.cookies
+admin.cookies
+cookies.txt
+cookies.customer.txt
+audit.ndjson
+api-routes.csv
+set-admin-pass.sql
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# DB dumps / backups
+*.sql
+*.dump
+*.backup
+infra/backups/
+
+# Docker local
+docker-data/
+
+api.routes.csv
+nest.mapped.routes.txt
+
+api.routes.csv
+nest.mapped.routes.txt
+
+# apps/api local-only
+apps/api/node_modules/
+apps/api/dist/
+apps/api/.env
+apps/api/.env.*
+apps/api/cookies.txt
+apps/api/nest.routes.log
+apps/api/nest.mapped.routes.txt
+apps/api/set-admin-pass.sql
+apps/api/verify-login.js
+
+
+# Next.js build
+apps/admin/.next/
+apps/admin/node_modules/
+
+# General nested node_modules
+**/node_modules/
+
+# Next.js admin local-only
+apps/admin/.next/
+apps/admin/node_modules/
+
+# Any nested node_modules
+**/node_modules/
